@@ -1,0 +1,6 @@
+# Windows batch files need CRLF line endings
+*.cmd text eol=crlf
+
+# Built app: committed so the server needs no build. Stored byte-for-byte (no line-ending conversion,
+# which would change files the service worker has hashed) and not diffed.
+dist/** binary linguist-generated=true
