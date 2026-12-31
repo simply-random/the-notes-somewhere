@@ -3,7 +3,7 @@
   "private": true,
   "description": "A local-first notebook app: notebooks, sections and freeform pages, with ink, search and self-hosted sync.",
   "version": "0.1.0",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "UNLICENSED",
   "type": "module",
   "engines": {
     "node": ">=24"

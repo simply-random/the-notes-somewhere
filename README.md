@@ -231,9 +231,8 @@ devices, backups and running it at start-up: [server/README.md](server/README.md
 
 ## License
 
-[MIT + No Capture License (MITNC-1.1)](LICENSE), SPDX identifier `LicenseRef-MITNC-1.1`. You may use, change, share
-and sell this software, except if you are an "Excluded Party" as the license defines it (certain AI companies).
-"NC" means "No Capture", not "NonCommercial". It is a source-available license, not an OSI-approved open source one.
+Copyright (c) 2026 simply-random. [All rights reserved](LICENSE): the code is public to read, but may not be reused
+without written permission.
 
 It covers this project's own code, not the third-party software below.
 
