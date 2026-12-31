@@ -33,6 +33,6 @@ const rule = '='.repeat(80);
 const sections = [...byText].map(([text, heads]) => `${rule}\n${[...new Set(heads)].join('\n')}\n${rule}\n\n${text}\n`);
 writeFileSync(
   'public/third-party-notices.txt',
-  `The Notes, Somewhere includes the following third-party software.\n\n${sections.join('\n')}`,
+  `The Notes, Finally includes the following third-party software.\n\n${sections.join('\n')}`,
 );
 console.log(`Third-party notices: ${[...byText.values()].flat().length} packages.`);

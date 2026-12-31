@@ -108,7 +108,7 @@ export function CaptureApp() {
           />
           <div className="capture-actions">
             <a className="link-btn" href={import.meta.env.BASE_URL} target="_blank" rel="noopener">
-              Open The Notes, Somewhere
+              Open The Notes, Finally
             </a>
             <span className="spacer" />
             <button className="primary" disabled={!ready || !text.trim() || state !== 'edit'} onClick={() => void save()}>

@@ -1,4 +1,4 @@
-# The Notes, Somewhere: the server
+# The Notes, Finally: the server
 
 `npm start` runs it at http://localhost:8443, for this computer only. Nothing below is needed for that.
 
@@ -32,7 +32,7 @@ All optional. Put them in `server/.env`, one `NAME=value` per line:
 Put `HOST=0.0.0.0` in `server/.env`. On Windows, also let it through the firewall, in an administrator PowerShell:
 
 ```
-New-NetFirewallRule -DisplayName "The Notes, Somewhere" -Direction Inbound -Protocol TCP -LocalPort 8443 -Profile Private -Action Allow
+New-NetFirewallRule -DisplayName "The Notes, Finally" -Direction Inbound -Protocol TCP -LocalPort 8443 -Profile Private -Action Allow
 ```
 
 ### 2. Make an HTTPS certificate
@@ -84,21 +84,23 @@ back in reach.
 In an administrator PowerShell, with your own path and account:
 
 ```
-$a = New-ScheduledTaskAction -Execute "C:\path\to\the-notes-somewhere\server\start.cmd"
+$a = New-ScheduledTaskAction -Execute "C:\path\to\the-notes-finally\server\start.cmd"
 $t = New-ScheduledTaskTrigger -AtStartup
 $s = New-ScheduledTaskSettingsSet -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) -ExecutionTimeLimit 0
-Register-ScheduledTask -TaskName "The Notes, Somewhere" -Action $a -Trigger $t -Settings $s -User "COMPUTER\account" -Password "<password>" -RunLevel Limited
-Start-ScheduledTask -TaskName "The Notes, Somewhere"
+Register-ScheduledTask -TaskName "The Notes, Finally" -Action $a -Trigger $t -Settings $s -User "COMPUTER\account" -Password "<password>" -RunLevel Limited
+Start-ScheduledTask -TaskName "The Notes, Finally"
 ```
 
 The log is `server\data\server.log`.
 
 ## Your data
 
-- Everything is in `server/data/somewhere.db` (SQLite). A copy is made every day in `server/data/backups/`, and the
+- Everything is in `server/data/finally.db` (SQLite). A copy is made every day in `server/data/backups/`, and the
   last 14 are kept.
-- To restore a backup: stop the server, delete `somewhere.db`, `somewhere.db-wal` and `somewhere.db-shm`, copy the
-  backup to `somewhere.db`, and start it. Devices merge their own copies back in when they connect.
+- To restore a backup: stop the server, delete `finally.db`, `finally.db-wal` and `finally.db-shm`, copy the
+  backup to `finally.db`, and start it. Devices merge their own copies back in when they connect.
+- The database was called `somewhere.db` before the app was renamed. The server renames it, and its backups, the first
+  time it starts.
 - To move the server: stop it and copy `server/data/`, `server/certs/` and `server/.env`.
 - **Export** in the app (bottom of the notebook list) also saves a full copy, from any device.
 - Page history keeps every version from the last 2 days, one an hour for 2 weeks, then one a day up to 90 days.

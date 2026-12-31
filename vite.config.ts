@@ -39,8 +39,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'The Notes, Somewhere',
-        short_name: 'Somewhere',
+        name: 'The Notes, Finally',
+        short_name: 'Notes, Finally',
         description: 'Notebooks, sections and freeform pages, stored on this device.',
         theme_color: '#3a50a8',
         background_color: '#f5f5f5',

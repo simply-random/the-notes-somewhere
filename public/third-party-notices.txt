@@ -1,4 +1,4 @@
-The Notes, Somewhere includes the following third-party software.
+The Notes, Finally includes the following third-party software.
 
 ================================================================================
 @antfu/install-pkg 2.1.0 (MIT)

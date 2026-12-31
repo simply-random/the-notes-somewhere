@@ -1,4 +1,4 @@
-// The Notes, Somewhere sync server: serves the built app (dist/) and the Yjs sync endpoint (/sync) on one port.
+// The Notes, Finally sync server: serves the built app (dist/) and the Yjs sync endpoint (/sync) on one port.
 //
 //   npm start
 //
@@ -10,7 +10,7 @@
 //   PORT          default 8443
 //   ALLOWED_HOSTS other names the server is opened by, comma separated (IP addresses, localhost and this
 //                 computer's name always work)
-//   DATA_DIR      default server/data: the database (somewhere.db), its daily backups and the push keys
+//   DATA_DIR      default server/data: the database (finally.db), its daily backups and the push keys
 //   TLS_CERT, TLS_KEY   PEM files; default server/certs/server.crt + server.key when present.
 //                       Without them the server runs plain HTTP (fine on this computer, but phones
 //                       only install the app and keep it working offline over HTTPS).
@@ -29,7 +29,7 @@ import { Hocuspocus } from '@hocuspocus/server';
 import { Database } from '@hocuspocus/extension-database';
 import { createGuard } from './access.mjs';
 import { openDb } from './db.mjs';
-import { backup, importOld, isDocName, openHistory, openStorage } from './storage.mjs';
+import { backup, importOld, isDocName, moveOldDb, openHistory, openStorage } from './storage.mjs';
 import { docFrom, openPush } from './push.mjs';
 import { MAX_BLOB_BYTES, openBlobs } from './blobs.mjs';
 
@@ -51,7 +51,8 @@ if (!existsSync(join(DIST, 'index.html'))) {
 const allowed = createGuard(process.env.ALLOWED_HOSTS);
 let db, store, history, push, blobs;
 try {
-  db = openDb(join(DATA_DIR, 'somewhere.db'));
+  moveOldDb(DATA_DIR);
+  db = openDb(join(DATA_DIR, 'finally.db'));
   store = openStorage(db);
   importOld(db, store, join(DATA_DIR, 'notes.db'), process.env.IMPORT_USER);
   history = openHistory(db);
@@ -396,7 +397,7 @@ server.on('upgrade', (req, socket, head) => {
 server.listen(PORT, HOST, () => {
   const scheme = tls ? 'https' : 'http';
   const local = /^(127\.|::1$|localhost$)/.test(HOST);
-  console.log(`The Notes, Somewhere is at ${scheme}://${local || HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}  (notes in ${DATA_DIR})`);
+  console.log(`The Notes, Finally is at ${scheme}://${local || HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}  (notes in ${DATA_DIR})`);
   if (!local) console.warn('Open to the network, with no sign-in: everyone who can reach this address can read and change every note.');
   if (!tls && !local) console.log('No certificate found: plain HTTP. Run "npm run server:cert -- <hostname or IP>" for HTTPS.');
 });

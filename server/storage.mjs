@@ -55,10 +55,39 @@ export function importOld(db, store, file, user) {
   console.log(`Brought in ${mine.length} documents from ${file} (the file is kept; it is no longer used).`);
 }
 
-/** Daily backup in DATA_DIR/backups as somewhere-YYYY-MM-DD.db (a copy of the whole database), the last `keep` kept. */
+/**
+ * The database and its backups were called "somewhere" before the app was renamed: gives them their new
+ * names, once. Opening and closing the old database first folds its -wal file (the latest changes) into it.
+ */
+export function moveOldDb(dataDir) {
+  const from = join(dataDir, 'somewhere.db');
+  const to = join(dataDir, 'finally.db');
+  if (existsSync(from) && existsSync(to)) {
+    console.warn(`Using ${to}. The older ${from} is also there and is not used.`);
+  } else if (existsSync(from)) {
+    const old = new DatabaseSync(from);
+    try {
+      old.exec('PRAGMA wal_checkpoint(TRUNCATE)');
+    } finally {
+      old.close();
+    }
+    // Closing the last connection removes the -wal file, so one that is still there means another is open.
+    if (existsSync(`${from}-wal`)) throw new Error(`${from} is in use. Stop the server that is still running, then start this one.`);
+    renameSync(from, to);
+    console.log(`Renamed ${from} to ${to}.`);
+  }
+  const dir = join(dataDir, 'backups');
+  if (!existsSync(dir)) return;
+  for (const f of readdirSync(dir)) {
+    const day = /^somewhere-(\d{4}-\d{2}-\d{2}\.db)$/.exec(f)?.[1];
+    if (day && !existsSync(join(dir, `finally-${day}`))) renameSync(join(dir, f), join(dir, `finally-${day}`));
+  }
+}
+
+/** Daily backup in DATA_DIR/backups as finally-YYYY-MM-DD.db (a copy of the whole database), the last `keep` kept. */
 export function backup(db, dataDir, keep = 14) {
   const dir = join(dataDir, 'backups');
-  const file = join(dir, `somewhere-${new Date().toISOString().slice(0, 10)}.db`);
+  const file = join(dir, `finally-${new Date().toISOString().slice(0, 10)}.db`);
   const tmp = `${file}.tmp`;
   try {
     mkdirSync(dir, { recursive: true });
@@ -66,7 +95,7 @@ export function backup(db, dataDir, keep = 14) {
     if (existsSync(tmp)) unlinkSync(tmp);
     db.run('VACUUM INTO ?', tmp);
     renameSync(tmp, file);
-    const old = readdirSync(dir).filter((f) => /^somewhere-\d{4}-\d{2}-\d{2}\.db$/.test(f)).sort();
+    const old = readdirSync(dir).filter((f) => /^finally-\d{4}-\d{2}-\d{2}\.db$/.test(f)).sort();
     for (const f of old.slice(0, Math.max(0, old.length - keep))) unlinkSync(join(dir, f));
     console.log(`Backup written: ${file}`);
   } catch (err) {

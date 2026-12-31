@@ -281,7 +281,7 @@ export function Sidebar({ notebookId, sectionId, pageId, onSelectNotebook, onSel
   return (
     <nav className="sidebar">
       <div className="sidebar-head">
-        <span className="sidebar-brand">The Notes, Somewhere</span>
+        <span className="sidebar-brand">The Notes, Finally</span>
       </div>
       {pinned.length > 0 && (
         <>

@@ -6,12 +6,12 @@ self.addEventListener('push', (event) => {
   try {
     msg = event.data?.json() ?? {};
   } catch {
-    msg = { title: 'The Notes, Somewhere', body: event.data?.text() ?? '' };
+    msg = { title: 'The Notes, Finally', body: event.data?.text() ?? '' };
   }
   event.waitUntil(
     (async () => {
       if (typeof msg.count === 'number') await self.navigator.setAppBadge?.(msg.count).catch(() => {});
-      await self.registration.showNotification(msg.title || 'The Notes, Somewhere', {
+      await self.registration.showNotification(msg.title || 'The Notes, Finally', {
         body: msg.body || '',
         tag: msg.tag || 'notes-due',
         icon: `${self.registration.scope}icon.svg`,

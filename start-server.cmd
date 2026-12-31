@@ -1,5 +1,5 @@
 @echo off
-rem Starts The Notes, Somewhere in this window, so you can see what it does. Close the window or press Ctrl+C to stop it.
+rem Starts The Notes, Finally in this window, so you can see what it does. Close the window or press Ctrl+C to stop it.
 rem To run it in the background at every boot instead, use the scheduled task in server\README.md (server\start.cmd).
 setlocal
 cd /d "%~dp0"
@@ -33,7 +33,7 @@ copy /y package-lock.json node_modules\.installed-lock >nul
 
 :run
 if not exist server\data mkdir server\data
-echo Starting The Notes, Somewhere. Press Ctrl+C to stop it.
+echo Starting The Notes, Finally. Press Ctrl+C to stop it.
 node --env-file-if-exists=server\.env server\index.mjs
 echo.
 echo The server stopped.
