@@ -1,3 +1,4 @@
+import { LOCAL_ONLY } from '../store/mode';
 import { useRef, useState, type DragEvent, type MouseEvent, type ReactNode } from 'react';
 import { type NodeData } from '../store/docs';
 import {
@@ -587,7 +588,7 @@ export function PageList({ sectionId, pageId, onSelectPage }: PageListProps) {
       { label: 'Move to another section…', onClick: () => setMoving(p) },
       pinItem(p),
       { label: 'Copy link to page', onClick: () => copyPageLink(p.id) },
-      { label: 'Page history…', onClick: () => openHistory(p.id) },
+      ...(LOCAL_ONLY ? [] : [{ label: 'Page history…', onClick: () => openHistory(p.id) }]),
       { label: 'Print or save as PDF…', onClick: () => printPages({ ids: [p.id], title: p.name || 'Untitled Page' }) },
       { label: 'Save as template…', onClick: () => void saveTemplate(p) },
       { label: 'Delete', danger: true, disabled: sealed, onClick: () => trashNode(p.id) },

@@ -1,12 +1,27 @@
 import * as Y from 'yjs';
 import { allNodes, allTrees, closePage, libraryDoc, openPage, openTree, pageBlocks, pageFiles, storeState } from './docs';
 import { exportBlobRaw, importBlobRaw, parseBlobRef, syncPendingBlobs } from './blobs';
+import { createStore } from './hooks';
 
 /**
  * Backup = Yjs state of the library, of notebooks in a doc of their own, and of every page, base64
  * in one JSON file. Importing
  * merges (Yjs updates are idempotent), so importing the same backup twice changes nothing.
  */
+
+const EXPORTED_KEY = 'notes-exported';
+const STARTED_KEY = 'notes-started';
+const REMIND_AFTER_MS = 30 * 86400_000;
+
+/** When notes were last exported on this device (ms), or 0. */
+export const exportedStore = createStore(Number(localStorage.getItem(EXPORTED_KEY)) || 0);
+
+/** True when the last export (or, before the first one, the first use of the app) was over 30 days ago. */
+export function backupDue(exported: number, now = Date.now()): boolean {
+  let since = exported || Number(localStorage.getItem(STARTED_KEY));
+  if (!since) localStorage.setItem(STARTED_KEY, String((since = now)));
+  return now - since > REMIND_AFTER_MS;
+}
 
 function toB64(bytes: Uint8Array): string {
   let s = '';
@@ -72,6 +87,9 @@ export async function exportBackup(): Promise<void> {
   a.download = `notes-backup-${file.exported.slice(0, 10)}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const now = Date.now();
+  localStorage.setItem(EXPORTED_KEY, String(now));
+  exportedStore.set(now);
 }
 
 export async function importBackup(file: File): Promise<number> {

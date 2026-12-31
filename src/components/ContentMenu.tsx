@@ -1,3 +1,4 @@
+import { LOCAL_ONLY } from '../store/mode';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import type { Editor } from '@tiptap/react';
 import type * as Y from 'yjs';
@@ -286,7 +287,7 @@ function pageMenu(ctx: PageMenuContext, at: { x: number; y: number }): MenuItem[
   if (!ctx.locked) {
     items.push(
       { label: 'Print or save as PDF…', hint: `${K}P`, onClick: () => printPages({ ids: [ctx.pageId], title: ctx.title || 'Untitled Page' }) },
-      { label: 'Page history…', onClick: () => openHistory(ctx.pageId) },
+      ...(LOCAL_ONLY ? [] : [{ label: 'Page history…', onClick: () => openHistory(ctx.pageId) }]),
     );
   }
   return items;

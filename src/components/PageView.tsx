@@ -1,3 +1,4 @@
+import { LOCAL_ONLY } from '../store/mode';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type DragEvent, type FocusEvent, type MouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import * as Y from 'yjs';
 import { nanoid } from 'nanoid';
@@ -115,7 +116,7 @@ function LockedPage({ pageId, handle }: { pageId: string; handle: PageHandle }) 
             const entry = await compactSealedLog(handle.doc, m, key);
             applied = new Set([entry.data]);
           }
-          if (log.length >= 25 && isOnline() && !h.sync?.provider.hasUnsyncedChanges) {
+          if (log.length >= 25 && (LOCAL_ONLY || isOnline()) && !h.sync?.provider.hasUnsyncedChanges) {
             const entry = await compactSealedLog(handle.doc, m, key);
             applied = new Set([entry.data]);
           }
@@ -879,9 +880,11 @@ function PageCanvas({ pageId, doc, awareness, locked = false }: CanvasProps) {
               )}
               {!locked && (
                 <>
-                  <button className="page-history" title="Page history: see and restore earlier versions" onClick={() => openHistory(pageId)}>
-                    <History /> History
-                  </button>
+                  {!LOCAL_ONLY && (
+                    <button className="page-history" title="Page history: see and restore earlier versions" onClick={() => openHistory(pageId)}>
+                      <History /> History
+                    </button>
+                  )}
                   <button
                     className="page-history"
                     title="Print the page, or save it as a PDF (Ctrl+P)"

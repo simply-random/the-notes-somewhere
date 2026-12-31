@@ -1,3 +1,4 @@
+import { LOCAL_ONLY } from './mode';
 import { useEffect, useState } from 'react';
 
 /**
@@ -117,6 +118,7 @@ export async function dataUrlToBytes(dataUrl: string): Promise<{ bytes: Uint8Arr
 }
 
 async function uploadRecord(rec: BlobRecord): Promise<void> {
+  if (LOCAL_ONLY) return;
   try {
     const head = await fetch(`/api/blobs/${rec.hash}`, { method: 'HEAD' });
     if (head.ok) {
@@ -181,6 +183,7 @@ export async function resolveBlobBytes(ref: string, decryptKey?: CryptoKey | nul
   if (!p) return dataUrlToBytes(ref);
   let rec = await idbGet(p.hash);
   if (!rec) {
+    if (LOCAL_ONLY) throw new Error('File not found on this device');
     const res = await fetch(`/api/blobs/${p.hash}`);
     if (!res.ok) throw new Error('File not found on server');
     const ab = await res.arrayBuffer();
@@ -220,6 +223,7 @@ export async function resolveBlobDataUrl(ref: string, decryptKey?: CryptoKey | n
 export async function exportBlobRaw(hash: string): Promise<{ mime: string; data: string } | null> {
   let rec = await idbGet(hash);
   if (!rec) {
+    if (LOCAL_ONLY) return null;
     try {
       const res = await fetch(`/api/blobs/${hash}`);
       if (!res.ok) return null;
@@ -246,7 +250,7 @@ export async function importBlobRaw(hash: string, mime: string, base64Data: stri
 let syncingBlobs = false;
 /** Uploads any locally created blobs that have not reached the server yet. */
 export async function syncPendingBlobs(): Promise<void> {
-  if (syncingBlobs) return;
+  if (LOCAL_ONLY || syncingBlobs) return;
   syncingBlobs = true;
   try {
     const pending = await idbAllPending();

@@ -1,3 +1,4 @@
+import { LOCAL_ONLY } from '../store/mode';
 import { useState } from 'react';
 import { allNodes, type NodeData } from '../store/docs';
 import { hasServer, isOnline } from '../store/sync';
@@ -53,7 +54,7 @@ export function LockDialog({ section, mode, onClose }: { section: NodeData; mode
         {mode === 'protect' && (
           <>
             <p>
-              The {pages.length} page{pages.length === 1 ? '' : 's'} of this section are encrypted with the password, on this device and on the server.
+              The {pages.length} page{pages.length === 1 ? '' : 's'} of this section are encrypted with the password{LOCAL_ONLY ? '' : ', on this device and on the server'}.
               Anyone opening the section needs the password.
             </p>
             <ul className="muted small">
@@ -61,7 +62,7 @@ export function LockDialog({ section, mode, onClose }: { section: NodeData; mode
                 <b>If the password is forgotten, the pages cannot be recovered.</b> Nobody can reset it.
               </li>
               <li>Page titles stay visible. The pages are left out of search, Tagged notes and reminders.</li>
-              <li>Earlier versions of the pages (page history) are deleted from the server.</li>
+              {!LOCAL_ONLY && <li>Earlier versions of the pages (page history) are deleted from the server.</li>}
               <li>The section locks again after 10 minutes without use.</li>
             </ul>
           </>

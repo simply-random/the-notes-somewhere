@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import type * as Y from 'yjs';
 import { HocuspocusProvider, HocuspocusProviderWebsocket } from '@hocuspocus/provider';
+import { LOCAL_ONLY } from './mode';
 
 /**
  * Optional sync with the notes server (server/index.mjs). IndexedDB stays the local copy, so the app
@@ -13,7 +14,7 @@ const syncUrl = () => `${location.protocol === 'https:' ? 'wss' : 'ws'}://${loca
 
 /** Set once this device has reached a server: from then on, what must also change there waits for it. */
 const SERVER_KEY = 'notes-has-server';
-export const hasServer = (): boolean => localStorage.getItem(SERVER_KEY) === '1';
+export const hasServer = (): boolean => !LOCAL_ONLY && localStorage.getItem(SERVER_KEY) === '1';
 
 // ---- Status, for the toolbar indicator ----
 
@@ -86,8 +87,9 @@ export interface SyncLink {
   destroy: () => void;
 }
 
-/** Connects a doc to the server under `name`. */
-export function attachSync(name: string, doc: Y.Doc): SyncLink {
+/** Connects a doc to the server under `name`. Null in the build without a server. */
+export function attachSync(name: string, doc: Y.Doc): SyncLink | null {
+  if (LOCAL_ONLY) return null;
   const waiters = new Set<(ok: boolean) => void>();
   let destroyed = false;
   const provider = new HocuspocusProvider({

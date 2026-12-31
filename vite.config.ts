@@ -31,7 +31,9 @@ function ocrAssets(): Plugin {
 
 // PWA: installable on Windows (Edge/Chrome "Install app") and phones, and the app shell is cached so
 // it opens offline. Notes themselves live in IndexedDB.
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // "npm run build:pages": GitHub Pages serves the app from a folder named after the repository.
+  base: mode === 'pages' ? '/the-notes-finally/' : '/',
   plugins: [
     react(),
     ocrAssets(),
@@ -47,9 +49,9 @@ export default defineConfig({
         display: 'standalone',
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
         // Long-press (phone) or right-click (Windows) on the installed app's icon.
-        shortcuts: [{ name: 'New quick note', short_name: 'Quick note', url: '/?quick-note' }],
+        shortcuts: [{ name: 'New quick note', short_name: 'Quick note', url: './?quick-note' }],
         // The installed app shows up in other apps' Share menu (Android); the shared text becomes a quick note.
-        share_target: { action: '/share-target', method: 'GET', params: { title: 'title', text: 'text', url: 'url' } },
+        share_target: { action: './share-target', method: 'GET', params: { title: 'title', text: 'text', url: 'url' } },
       },
       workbox: {
         // KaTeX's fonts too, so equations look right offline; the PDF reader and diagrams (.mjs, large) too.
@@ -73,7 +75,7 @@ export default defineConfig({
   // (npm start), or the one in NOTES_SERVER (e.g. https://192.168.1.10:8443).
   server: { proxy: devProxy() },
   preview: { proxy: devProxy() },
-})
+}))
 
 function devProxy() {
   const target = process.env.NOTES_SERVER || `${existsSync('server/certs/server.crt') ? 'https' : 'http'}://localhost:8443`

@@ -1,3 +1,4 @@
+import { LOCAL_ONLY } from '../store/mode';
 import { useEffect, useId, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 import type { Editor } from '@tiptap/react';
 import { findNode, useNodes, type PaperStyle } from '../store/docs';
@@ -687,7 +688,7 @@ function SearchBox({ currentPageId, onOpenPage, onCreatePage, onShowTags, onQuic
         { id: 'cmd-graph', label: 'Open Graph', run: openGraph },
         { id: 'cmd-bin', label: 'Open Recycle bin', run: openBin },
         { id: 'cmd-tags', label: 'Toggle Tagged & Due panel', run: onShowTags },
-        ...(hasPage && !locked ? [{ id: 'cmd-hist', label: 'Page history…', run: () => openHistory(currentPageId) }] : []),
+        ...(hasPage && !locked && !LOCAL_ONLY ? [{ id: 'cmd-hist', label: 'Page history…', run: () => openHistory(currentPageId) }] : []),
         ...(hasPage && !locked
           ? [{ id: 'cmd-print', label: 'Print or save as PDF…', hint: 'Ctrl+P', run: () => printPages({ ids: [currentPageId!], title: getNode(currentPageId)?.name || 'Untitled Page' }) }]
           : []),

@@ -251,7 +251,7 @@ export function loadLibrary(): Promise<void> {
     await libraryPersistence.whenSynced;
     if (!librarySync) librarySync = attachSync('library', libraryDoc);
     // A new device: get the notebooks from the server before the app seeds a starter notebook.
-    if (nodes.size === 0 && ownShared.size === 0) await Promise.race([librarySync.synced(6000), firstAttemptFailed]);
+    if (librarySync && nodes.size === 0 && ownShared.size === 0) await Promise.race([librarySync.synced(6000), firstAttemptFailed]);
     await openOwnTrees();
     if (!watchingOwnShared) {
       watchingOwnShared = true;

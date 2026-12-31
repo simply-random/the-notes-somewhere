@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 # dist/ is committed so the server can run without building (rebuild before committing app changes)
 dist-ssr
+# The GitHub Pages build (made by the workflow)
+dist-pages
 *.local
 
 # Sync server: secrets, certificates and notes data never go in git

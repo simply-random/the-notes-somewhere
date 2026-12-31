@@ -1,3 +1,4 @@
+import { LOCAL_ONLY } from './mode';
 import * as Y from 'yjs';
 import { closePage, findNode, openPage, pageBlocks, pageFiles, pageOcr, pageStrokes, storeState, writeNode, type NodeData, type PageHandle } from './docs';
 import { createStore } from './hooks';
@@ -251,6 +252,7 @@ async function closeFlushed(id: string, h: PageHandle): Promise<void> {
 
 /** Asks the server to delete a page's earlier versions (they hold its content in the clear). */
 async function purgeHistory(pageId: string): Promise<void> {
+  if (LOCAL_ONLY) return;
   await api(`/api/history/${pageId}/purge`, {}, 'Deleting page history').catch((err) => {
     console.warn('Purging page history failed:', (err as Error).message);
   });

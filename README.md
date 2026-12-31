@@ -13,6 +13,13 @@ on the device (IndexedDB) and works offline. It installs as an app (PWA) on Wind
 | ![Equations beside an ink sketch, in the dark theme](docs/screenshots/ink-dark.png)<br>Equations and ink, in the dark theme | ![Search results from several notebooks](docs/screenshots/search.png)<br>Search across every notebook |
 | ![The Tagged notes panel, listing tags and to-dos](docs/screenshots/tagged.png)<br>Tags and to-dos, collected in one list | ![A graph of pages joined by their links](docs/screenshots/graph.png)<br>A graph of how pages link to each other |
 
+## Use it in the browser
+
+**https://simply-random.github.io/the-notes-finally/** runs without installing anything, and installs as an app.
+Notes stay in that browser, on that device: nothing is sent anywhere, and there is no sync, no page history and no
+reminder while the app is closed. Export a backup now and then (clearing the site's data deletes the notes). To have
+your notes on several devices, run your own server, as below. **Export** and **Import** move notes between the two.
+
 ## Run
 
 You need [Node.js](https://nodejs.org) 24 or newer.
@@ -36,6 +43,7 @@ To work on the code:
 npm start          # keep it running: sync goes through it
 npm run dev        # http://localhost:5173, reloads as you edit
 npm run build      # production build in dist/ (includes the offline service worker)
+npm run build:pages  # the version without a server, in dist-pages/ (GitHub publishes it on every push to main)
 ```
 
 ## Using it

@@ -13,7 +13,8 @@
     "dev": "vite",
     "notices": "node scripts/third-party-notices.mjs",
     "build": "npm run notices && tsc -b && vite build",
-    "lint": "oxlint --ignore-pattern dist",
+    "build:pages": "npm run notices && tsc -b && vite build --mode pages --outDir dist-pages",
+    "lint": "oxlint --ignore-pattern dist --ignore-pattern dist-pages",
     "preview": "vite preview",
     "server": "node --env-file-if-exists=server/.env server/index.mjs",
     "server:cert": "node server/make-cert.mjs"
