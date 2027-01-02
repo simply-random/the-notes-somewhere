@@ -231,7 +231,7 @@ devices, backups and running it at start-up: [server/README.md](server/README.md
 
 ## License
 
-Copyright (c) 2026 simply-random. [All rights reserved](LICENSE): the code is public to read, but may not be reused
+Copyright (c) 2027 simply-random. [All rights reserved](LICENSE): the code is public to read, but may not be reused
 without written permission.
 
 It covers this project's own code, not the third-party software below.
